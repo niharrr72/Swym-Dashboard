@@ -211,4 +211,16 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         renderDashboard();
     }, 800);
+
+    // Event delegation for action buttons
+    document.getElementById('merchant-grid').addEventListener('click', (e) => {
+        if (e.target.classList.contains('action-btn')) {
+            const btn = e.target;
+            btn.innerHTML = 'Action Initiated ✓';
+            btn.style.background = 'rgba(34, 197, 94, 0.15)'; // Green tint
+            btn.style.borderColor = 'rgba(34, 197, 94, 0.3)';
+            btn.style.color = '#4ade80';
+            btn.style.pointerEvents = 'none';
+        }
+    });
 });
