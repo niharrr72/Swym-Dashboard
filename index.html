@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse | Merchant Churn Dashboard</title>
+    <meta name="description" content="Dashboard for tracking merchant churn risk and recommended actions.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo-area">
+                <div class="logo-icon"></div>
+                <h1>Pulse</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill">
+                    <span class="stat-label">Total MRR</span>
+                    <span class="stat-value" id="total-mrr">$0</span>
+                </div>
+                <div class="stat-pill risk-pill">
+                    <span class="stat-label">At Risk</span>
+                    <span class="stat-value" id="at-risk-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="section-header">
+                <h2>Accounts Requiring Attention</h2>
+                <div class="filter-controls">
+                    <button class="filter-btn active">Highest Risk</button>
+                    <button class="filter-btn">Newest</button>
+                </div>
+            </div>
+
+            <div class="merchant-grid" id="merchant-grid">
+                <!-- Merchant Cards will be injected here by app.js -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Analyzing merchant signals...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
